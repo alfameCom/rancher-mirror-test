@@ -66,7 +66,7 @@ Passes are idempotent: images whose digest already matches upstream are skipped.
 ```sh
 curl -sL "https://github.com/rancher/rke2/releases/download/v1.28.9%2Brke2r1/rke2-images-all.linux-amd64.txt" \
   | sed 's|^docker.io/||' >> images.txt
-sort -u -o images.txt images.txt
+sort -uV -o images.txt images.txt
 ```
 
 Rancher-side images (`rancher-agent`, `fleet-agent`, `shell`, `rancher-webhook`,
